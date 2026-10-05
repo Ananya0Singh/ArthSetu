@@ -1,0 +1,1 @@
+const S={role:null,screen:'land',auth:'Login',f:'All',cat:'All',chat:[],ans:[],qi:0,cp:[],typing:0,flow:null,sel:null,saved:[],cmp:[],docs:{},pc:{},step:0,app:null,tab:'all',rv:null,notif:[{t:'Welcome to ArthSetu! Start with the AI Loan Assistant.'}],pr:0,ins:INST};
