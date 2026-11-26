@@ -1,0 +1,16 @@
+
+# IntelliJ IDEA
+.idea/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Build output
+backend/target/
+frontend/node_modules/
+frontend/dist/
+
+# Logs
+*.log

@@ -1,0 +1,16 @@
+#!/bin/sh
+# Minimal Maven bootstrap (same contract as the Maven Wrapper): downloads the Maven version named in
+# .mvn/wrapper/maven-wrapper.properties on first use, then runs it. Requires Java 21 and curl or wget.
+set -e
+BASE="$(cd "$(dirname "$0")" && pwd)"
+URL="$(sed -n 's/^distributionUrl=//p' "$BASE/.mvn/wrapper/maven-wrapper.properties" | tr -d '\r')"
+NAME="$(basename "$URL" -bin.zip)"
+DIST="${MAVEN_USER_HOME:-$HOME/.m2}/wrapper/dists/$NAME"
+if [ ! -x "$DIST/$NAME/bin/mvn" ]; then
+  mkdir -p "$DIST"
+  TMP="$DIST/$NAME-bin.zip"
+  echo "Downloading $URL" >&2
+  if command -v curl >/dev/null 2>&1; then curl -fsSL -o "$TMP" "$URL"; else wget -q -O "$TMP" "$URL"; fi
+  (cd "$DIST" && unzip -q -o "$TMP" && rm -f "$TMP")
+fi
+exec "$DIST/$NAME/bin/mvn" "$@"

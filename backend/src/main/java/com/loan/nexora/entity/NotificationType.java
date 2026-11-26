@@ -1,0 +1,5 @@
+package com.loan.nexora.entity;
+
+public enum NotificationType {
+    EMI_DUE, EMI_OVERDUE, DOCUMENT_UPDATE, APPLICATION_UPDATE, LOAN_APPROVED, LOAN_DISBURSED, PAYMENT_RECEIVED, GENERAL
+}
