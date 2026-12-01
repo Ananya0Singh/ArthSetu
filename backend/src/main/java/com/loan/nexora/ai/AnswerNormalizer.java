@@ -100,12 +100,41 @@ public final class AnswerNormalizer {
         };
     }
 
+
     private static Optional<String> matchOption(List<String> options, String v) {
-        if (options == null) return Optional.empty();
-        String key = v.trim().toUpperCase(Locale.ROOT).replaceAll("[\\s-]+", "_");
-        for (String o : options) {
-            if (o.equalsIgnoreCase(v.trim()) || o.toUpperCase(Locale.ROOT).equals(key)) return Optional.of(o);
+
+        if (options == null || v == null) {
+            return Optional.empty();
         }
+
+        String value = v.trim();
+
+        if (value.isEmpty()) {
+            return Optional.empty();
+        }
+
+        String key = value.toUpperCase(Locale.ROOT)
+                .replaceAll("[\\s-]+", "_");
+
+        for (String o : options) {
+
+            // Skip null options to prevent NullPointerException
+            if (o == null) {
+                continue;
+            }
+
+            String option = o.trim();
+
+            if (option.equalsIgnoreCase(value)
+                    || option.toUpperCase(Locale.ROOT)
+                    .replaceAll("[\\s-]+", "_")
+                    .equals(key)) {
+
+                return Optional.of(o);
+            }
+        }
+
         return Optional.empty();
     }
+
 }
